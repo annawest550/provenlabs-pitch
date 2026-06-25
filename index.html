@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anna Marie West — ProvenLabs Internship Pitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111111;
+      --white: #FFFFFF;
+      --off-white: #FAFAFA;
+      --light-gray: #F4F4F4;
+      --border: #E0E0E0;
+      --muted: #767676;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--off-white);
+      color: var(--black);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+      border-bottom: 1px solid #222;
+      overflow-x: auto;
+    }
+
+    .nav-brand {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.05em;
+      padding: 16px 0;
+      margin-right: auto;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    nav a {
+      color: #888;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 18px 16px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    nav a:hover, nav a.active { color: #fff; border-bottom-color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--black);
+      color: #fff;
+      padding: 88px 64px 80px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px, 6vw, 72px);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      max-width: 700px;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: #999;
+      max-width: 520px;
+      line-height: 1.65;
+    }
+
+    .hero-meta {
+      margin-top: 48px;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      border-left: 1px solid #2a2a2a;
+      padding-left: 16px;
+    }
+
+    .hero-meta-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #555;
+      margin-bottom: 5px;
+    }
+
+    .hero-meta-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: #ccc;
+    }
+
+    /* ── SECTIONS ── */
+    .section-inner {
+      padding: 80px 64px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .section-bg {
+      background: var(--light-gray);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 52px;
+      line-height: 1.65;
+    }
+
+    .section-subtitle a {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 30px;
+    }
+
+    .card-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── STATS ROW ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+
+    .stat {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* ── VERTICAL TABS ── */
+    .vertical-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 12px 20px;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .tab-btn:hover { color: var(--black); }
+    .tab-btn.active { color: var(--black); border-bottom-color: var(--black); font-weight: 600; }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ── PROFILE GRID ── */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .profile-header-card {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      background: var(--black);
+      color: #fff;
+      border-radius: 8px;
+      padding: 32px 36px;
+    }
+
+    .profile-header-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .profile-header-card p {
+      font-size: 14px;
+      color: #888;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    .market-badge { text-align: center; flex-shrink: 0; }
+    .market-badge .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      color: #fff;
+      display: block;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .market-badge .lbl { font-size: 11px; color: #666; line-height: 1.4; }
+
+    /* ── PAIN MAP ── */
+    .pain-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+
+    .pain-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--black);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    .pain-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .pain-text span {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ── PILLS ── */
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: var(--light-gray);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* ── ICP ROWS ── */
+    .icp-row {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 8px 14px;
+      margin-bottom: 9px;
+      font-size: 14px;
+    }
+
+    .icp-key {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding-top: 2px;
+    }
+
+    .icp-val { line-height: 1.4; }
+
+    /* ── HOOK BOX ── */
+    .hook-box {
+      grid-column: 1 / -1;
+      background: var(--light-gray);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--black);
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+    }
+
+    .hook-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .hook-text {
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.65;
+    }
+
+    /* ── PATTERN TABLES ── */
+    .pattern-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .pattern-table th {
+      background: var(--black);
+      color: #fff;
+      padding: 8px 10px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .pattern-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: center;
+      background: var(--white);
+      font-size: 12px;
+    }
+
+    .pattern-table td.active-cell {
+      background: var(--black);
+      color: #fff;
+      font-weight: 500;
+      font-size: 11px;
+    }
+
+    .pattern-table td.label-cell {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: left;
+      background: var(--light-gray);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ── CALENDAR ── */
+    .calendar {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .calendar th {
+      background: var(--black);
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .calendar td {
+      border: 1px solid var(--border);
+      width: calc(100% / 7);
+      height: 72px;
+      vertical-align: top;
+      padding: 8px 10px;
+      background: var(--white);
+    }
+
+    .calendar td.empty { background: var(--off-white); border-color: transparent; }
+
+    .calendar td.blackout {
+      background: #EFEFEF;
+      color: #aaa;
+    }
+
+    .calendar td.focus-day {
+      border-left: 3px solid var(--black);
+    }
+
+    .calendar td.camp-prep {
+      background: #F0F0F0;
+    }
+
+    .day-num {
+      font-size: 13px;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .calendar td.blackout .day-num { color: #bbb; }
+
+    .day-label {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .cal-legend {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .cal-legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* ── CADENCE ── */
+    .cadence-item {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+
+    .cadence-day {
+      width: 72px;
+      flex-shrink: 0;
+      background: var(--black);
+      color: #fff;
+      border-radius: 4px;
+      text-align: center;
+      padding: 7px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .cadence-content strong {
+      font-size: 14px;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .cadence-content span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ── PRIORITY TABLE ── */
+    .priority-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .priority-table th {
+      background: var(--black);
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    .priority-table td {
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      vertical-align: top;
+      background: var(--white);
+      line-height: 1.55;
+    }
+
+    .priority-table tr:nth-child(even) td { background: var(--off-white); }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--black);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ── FIT FRAMEWORK ── */
+    .fit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .fit-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 28px;
+    }
+
+    .fit-card.pursue { border-top: 3px solid var(--black); }
+    .fit-card.drop { border-top: 3px solid #C8C8C8; }
+
+    .fit-card h4 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+
+    .fit-card ul { list-style: none; font-size: 14px; }
+
+    .fit-card ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.5;
+    }
+
+    .fit-card ul li:last-child { border-bottom: none; }
+
+    /* ── AI TIMELINE ── */
+    .ai-timeline {
+      position: relative;
+      padding-left: 36px;
+    }
+
+    .ai-timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .ai-step {
+      position: relative;
+      margin-bottom: 44px;
+    }
+
+    .ai-step::before {
+      content: '';
+      position: absolute;
+      left: -31px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--black);
+    }
+
+    .ai-step-phase {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .ai-step h4 {
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .ai-step p {
+      font-size: 14px;
+      color: #555;
+      max-width: 640px;
+      line-height: 1.7;
+    }
+
+    /* ── RULE LIST ── */
+    .rule-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 22px;
+    }
+
+    .rule-item strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .rule-item span {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── DIVIDER ── */
+    .full-divider { border: none; border-top: 1px solid var(--border); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { padding: 56px 28px; }
+      .section-inner { padding: 56px 28px; }
+      nav { padding: 0 20px; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .profile-header-card { flex-direction: column; gap: 20px; }
+      .fit-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr !important; }
+    }
+
+    @media (max-width: 600px) {
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .hero-meta { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <span class="nav-brand">Anna Marie West</span>
+  <a href="#about">About</a>
+  <a href="#research">Research</a>
+  <a href="#time">Time Plan</a>
+  <a href="#gtm">GTM</a>
+  <a href="#ai">AI Leverage</a>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <p class="hero-eyebrow">ProvenLabs Internship &mdash; Summer 2026</p>
+  <h1>Business Plan<br>Pitch</h1>
+  <p class="hero-sub">A Christendom College senior, excited to shape how AI enters the workspace &mdash; bringing structure, strategy, and real outreach to five SMB verticals.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Verticals</div>
+      <div class="hero-meta-value">5 SMB Types</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Weekly Commitment</div>
+      <div class="hero-meta-value">10&ndash;15 hrs/week</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Outreach Target</div>
+      <div class="hero-meta-value">~5 contacts/week</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Format</div>
+      <div class="hero-meta-value">15-min pitch + Q&amp;A</div>
+    </div>
+  </div>
+</header>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+<div class="section-inner">
+  <p class="section-eyebrow">Background</p>
+  <h2 class="section-title">About &amp; ProvenLabs</h2>
+  <p class="section-subtitle">Who I am and what we&rsquo;re selling.</p>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;" class="two-col">
+    <div class="card">
+      <div class="card-label">Anna Marie West</div>
+      <p style="font-size: 15px; line-height: 1.75; margin-bottom: 14px;">Christendom College senior, passionate about the intersection of technology and business. This internship is my on-ramp into AI-native operations &mdash; learning how to prospect, position, and close by actually doing it.</p>
+      <p style="font-size: 13px; color: var(--muted); line-height: 1.6;">No prior sales experience. Using AI as my multiplier to produce research, outreach, and strategy well above what a beginner could do alone.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">What ProvenLabs Sells</div>
+      <p style="font-size: 15px; line-height: 1.75; margin-bottom: 20px;">ProvenLabs helps small and medium-sized businesses become <strong>AI-native</strong> &mdash; transforming repetitive manual workflows into automated systems that scale.</p>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; gap: 14px; align-items: flex-start; font-size: 14px;">
+          <span style="font-weight: 700; color: var(--muted); font-size: 11px; min-width: 20px; padding-top: 2px;">01</span>
+          <span><strong>AI Automation</strong> &mdash; eliminate the repetitive manual work eating into the owner&rsquo;s time</span>
+        </div>
+        <div style="display: flex; gap: 14px; align-items: flex-start; font-size: 14px;">
+          <span style="font-weight: 700; color: var(--muted); font-size: 11px; min-width: 20px; padding-top: 2px;">02</span>
+          <span><strong>AEO + Websites</strong> &mdash; visibility on Google and AI-generated answers (ChatGPT, Perplexity)</span>
+        </div>
+        <div style="display: flex; gap: 14px; align-items: flex-start; font-size: 14px;">
+          <span style="font-weight: 700; color: var(--muted); font-size: 11px; min-width: 20px; padding-top: 2px;">03</span>
+          <span><strong>Full GTM Stack</strong> &mdash; content, outreach, and visibility working as one engine</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ── PHASE 2: RESEARCH ── -->
+<div class="section-bg">
+<section id="research">
+<div class="section-inner">
+  <p class="section-eyebrow">Phase 2</p>
+  <h2 class="section-title">Vertical Research</h2>
+  <p class="section-subtitle">Five SMB verticals profiled by industry data, pain points, software landscape, ICP, and outreach hooks. <a href="file:///Users/annamariewest/Downloads/provenlabs_attack_brief_1.html" target="_blank">View full attack brief &rarr;</a></p>
+
+  <div class="vertical-tabs">
+    <button class="tab-btn active" onclick="showTab(event,'marketing')">Marketing Agencies</button>
+    <button class="tab-btn" onclick="showTab(event,'realestate')">Real Estate</button>
+    <button class="tab-btn" onclick="showTab(event,'accounting')">Accounting</button>
+    <button class="tab-btn" onclick="showTab(event,'wedding')">Wedding Venues</button>
+    <button class="tab-btn" onclick="showTab(event,'restaurants')">Restaurants</button>
+  </div>
+
+  <!-- MARKETING -->
+  <div id="tab-marketing" class="tab-content active">
+    <div class="profile-grid">
+      <div class="profile-header-card">
+        <div>
+          <h3>Marketing Agencies</h3>
+          <p>Small shops selling expertise but failing to systematize their own growth. ProvenLabs is simultaneously their mirror and their medicine.</p>
+        </div>
+        <div class="market-badge">
+          <span class="num">$182B</span>
+          <span class="lbl">US Market 2025</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Pain Map</div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>No Business Development</strong><span>69.6% cite new business as their #1 challenge. They market for clients, not themselves.</span></div></div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>Proving ROI to Clients</strong><span>Data lives across 11+ disconnected platforms. Reporting is manual and takes days.</span></div></div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>No AI Narrative</strong><span>57% can&rsquo;t explain their AI story. Clients are asking. Agencies are guessing.</span></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Software Landscape</div>
+        <div class="pill-group">
+          <span class="pill">HubSpot</span><span class="pill">Google Analytics</span><span class="pill">Semrush</span><span class="pill">Canva</span><span class="pill">Hootsuite</span><span class="pill">Slack</span><span class="pill">ClickUp</span><span class="pill">Mailchimp</span><span class="pill">LinkedIn Ads</span>
+        </div>
+        <p style="font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.5;">Average SMB marketing team uses 11+ tools with only 33% utilization. Tool fragmentation is the norm.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-label">ICP Definition</div>
+        <div class="icp-row"><span class="icp-key">Revenue</span><span class="icp-val">$300K&ndash;$2.5M/yr</span></div>
+        <div class="icp-row"><span class="icp-key">Title</span><span class="icp-val">Owner/Founder, Agency Director</span></div>
+        <div class="icp-row"><span class="icp-key">Team</span><span class="icp-val">2&ndash;15 employees</span></div>
+        <div class="icp-row"><span class="icp-key">Budget</span><span class="icp-val">$500&ndash;$3,000/mo on tools</span></div>
+        <div class="icp-row"><span class="icp-key">Fear</span><span class="icp-val">Being commoditized; losing clients to AI</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Market Size Context</div>
+        <p style="font-size: 14px; line-height: 1.7;">41,250 marketing agencies in the US (2025). The SMB tier (under 25 employees) is the fastest-growing cohort at a 6.42% CAGR, projected to reach $251B by 2031. Underserved by premium tooling &mdash; ProvenLabs&rsquo; wedge.</p>
+      </div>
+
+      <div class="hook-box">
+        <div class="hook-label">Best Cold Email Opener</div>
+        <p class="hook-text">&ldquo;You help 12 clients show up online. Your own agency&rsquo;s website hasn&rsquo;t had a new page indexed in 4 months. That gap is costing you inbound.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REAL ESTATE -->
+  <div id="tab-realestate" class="tab-content">
+    <div class="profile-grid">
+      <div class="profile-header-card">
+        <div>
+          <h3>Real Estate Agents</h3>
+          <p>1.45M agents fighting for 4M transactions. Technology separates the top 10% &mdash; most have the CRM but not the workflow to use it.</p>
+        </div>
+        <div class="market-badge">
+          <span class="num">$197B</span>
+          <span class="lbl">US Brokerage Market 2025</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Pain Map</div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>Inconsistent Follow-Up</strong><span>Lead calls while an agent is showing a property. Voicemail. Lead dies. This is the #1 revenue leak.</span></div></div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>Content Starvation</strong><span>Agents know they need consistent social content. Almost none produce it consistently.</span></div></div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>Post-NAR Settlement Pressure</strong><span>2024 ruling redrew buyer-agent compensation. Agents must prove differentiated value faster.</span></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Software Landscape</div>
+        <div class="pill-group">
+          <span class="pill">Follow Up Boss</span><span class="pill">kvCORE</span><span class="pill">Zillow Premier Agent</span><span class="pill">Dotloop</span><span class="pill">DocuSign</span><span class="pill">BombBomb</span><span class="pill">Mailchimp</span><span class="pill">Google Business</span>
+        </div>
+        <p style="font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.5;">~30% of agents actually use their CRM consistently. Every tool is an island &mdash; the data never connects.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-label">ICP Definition</div>
+        <div class="icp-row"><span class="icp-key">Revenue</span><span class="icp-val">$150K&ndash;$1M GCI/yr</span></div>
+        <div class="icp-row"><span class="icp-key">Title</span><span class="icp-val">Realtor, Team Lead, Broker-Owner</span></div>
+        <div class="icp-row"><span class="icp-key">Deals</span><span class="icp-val">10&ndash;50 closed sides/year</span></div>
+        <div class="icp-row"><span class="icp-key">Budget</span><span class="icp-val">$200&ndash;$800/mo on Zillow leads</span></div>
+        <div class="icp-row"><span class="icp-key">Fear</span><span class="icp-val">Invisible to buyers using AI/voice search</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Market Size Context</div>
+        <p style="font-size: 14px; line-height: 1.7;">1.45M licensed Realtors. 75% of firms use fragmented tool stacks with zero integration. 97% of buyers start their search online &mdash; most agent websites rank only for their own name.</p>
+      </div>
+
+      <div class="hook-box">
+        <div class="hook-label">Best Cold Email Opener</div>
+        <p class="hook-text">&ldquo;You&rsquo;re paying $400/mo for Zillow leads you can&rsquo;t always follow up on fast enough. We build the system that makes your own website generate leads you actually own.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNTING -->
+  <div id="tab-accounting" class="tab-content">
+    <div class="profile-grid">
+      <div class="profile-header-card">
+        <div>
+          <h3>Accounting &amp; Bookkeeping</h3>
+          <p>137,100 establishments generating $252B. Almost every small firm is capacity-constrained &mdash; can&rsquo;t take on more clients without more headcount. ProvenLabs changes that math.</p>
+        </div>
+        <div class="market-badge">
+          <span class="num">$252B</span>
+          <span class="lbl">US Industry Revenue 2025</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Pain Map</div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>Capacity Ceiling</strong><span>Every new client means more manual work. Most firms are full before they&rsquo;re profitable.</span></div></div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>Manual Data Entry</strong><span>40&ndash;70% of billable hours go to tasks AI now handles in minutes.</span></div></div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>No Marketing Presence</strong><span>Most small CPA firms rely 100% on referrals. Zero online presence. Zero AEO footprint.</span></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Software Landscape</div>
+        <div class="pill-group">
+          <span class="pill">QuickBooks Online</span><span class="pill">Xero</span><span class="pill">FreshBooks</span><span class="pill">Gusto</span><span class="pill">TaxDome</span><span class="pill">Dext</span><span class="pill">Bill.com</span><span class="pill">Ignition</span>
+        </div>
+        <p style="font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.5;">QuickBooks has 60%+ US SMB penetration. The core software isn&rsquo;t the problem &mdash; everything around it is.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-label">ICP Definition</div>
+        <div class="icp-row"><span class="icp-key">Revenue</span><span class="icp-val">$200K&ndash;$2M/yr firm revenue</span></div>
+        <div class="icp-row"><span class="icp-key">Title</span><span class="icp-val">CPA Owner, Bookkeeping Firm Principal</span></div>
+        <div class="icp-row"><span class="icp-key">Clients</span><span class="icp-val">20&ndash;100 SMB clients</span></div>
+        <div class="icp-row"><span class="icp-key">Budget</span><span class="icp-val">$400&ndash;$1,500/mo if it saves 5+ hrs/week</span></div>
+        <div class="icp-row"><span class="icp-key">Fear</span><span class="icp-val">Being disrupted by AI competitors</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Market Size Context</div>
+        <p style="font-size: 14px; line-height: 1.7;">68% of US small businesses already outsource bookkeeping tasks. 27% of accountants say keeping up with tech is &ldquo;survival-critical.&rdquo; A category primed for disruption from within.</p>
+      </div>
+
+      <div class="hook-box">
+        <div class="hook-label">Best Cold Email Opener</div>
+        <p class="hook-text">&ldquo;Your clients trust you with their books. But when they search &lsquo;bookkeeper near [city],&rsquo; you&rsquo;re not on the first page &mdash; and when they ask ChatGPT, you don&rsquo;t exist.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEDDING VENUES -->
+  <div id="tab-wedding" class="tab-content">
+    <div class="profile-grid">
+      <div class="profile-header-card">
+        <div>
+          <h3>Wedding &amp; Event Venues</h3>
+          <p>High-value, high-competition. Visibility and inquiry response speed determine who gets booked. Most venues are invisible on AI search.</p>
+        </div>
+        <div class="market-badge">
+          <span class="num">$16B</span>
+          <span class="lbl">US Wedding Venue Market 2025</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Pain Map</div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>Slow Inquiry Response</strong><span>Couples who don&rsquo;t hear back within an hour often book elsewhere. Manual follow-up loses deals.</span></div></div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>AI Search Invisibility</strong><span>Brides search &ldquo;best wedding venue near me&rdquo; on ChatGPT. Most venues don&rsquo;t appear in AI-generated answers.</span></div></div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>Seasonal Revenue Gaps</strong><span>Heavy spring/fall bookings leave winter and weekday slots unfilled with no automated outreach to fill them.</span></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Software Landscape</div>
+        <div class="pill-group">
+          <span class="pill">HoneyBook</span><span class="pill">Aisle Planner</span><span class="pill">The Knot Pro</span><span class="pill">WeddingWire</span><span class="pill">Dubsado</span><span class="pill">Google Business</span><span class="pill">Instagram</span>
+        </div>
+        <p style="font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.5;">Most venues list on The Knot or WeddingWire but have no owned lead generation engine.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-label">ICP Definition</div>
+        <div class="icp-row"><span class="icp-key">Revenue</span><span class="icp-val">$300K&ndash;$2M/yr</span></div>
+        <div class="icp-row"><span class="icp-key">Title</span><span class="icp-val">Venue Owner, Event Director</span></div>
+        <div class="icp-row"><span class="icp-key">Events</span><span class="icp-val">30&ndash;150 events/year</span></div>
+        <div class="icp-row"><span class="icp-key">Budget</span><span class="icp-val">$500&ndash;$2,000/mo on marketing</span></div>
+        <div class="icp-row"><span class="icp-key">Fear</span><span class="icp-val">Losing bookings to faster-responding competitors</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Market Size Context</div>
+        <p style="font-size: 14px; line-height: 1.7;">2.5M+ weddings in the US annually. Average spend $35,000+ per wedding &mdash; venue is the largest single line item. Highly relationship-driven; trust and visibility are the dual moats.</p>
+      </div>
+
+      <div class="hook-box">
+        <div class="hook-label">Best Cold Email Opener</div>
+        <p class="hook-text">&ldquo;Couples searching for venues on ChatGPT are making decisions in real time. If your venue isn&rsquo;t in those answers, you&rsquo;re invisible to a room full of ready buyers.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESTAURANTS -->
+  <div id="tab-restaurants" class="tab-content">
+    <div class="profile-grid">
+      <div class="profile-header-card">
+        <div>
+          <h3>Restaurants</h3>
+          <p>Razor-thin margins, high churn, relentless competition. The operators who survive long-term build systems &mdash; not just menus.</p>
+        </div>
+        <div class="market-badge">
+          <span class="num">$1.1T</span>
+          <span class="lbl">US Restaurant Industry 2025</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Pain Map</div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>Negative Review Exposure</strong><span>One bad Yelp or Google review can cut foot traffic 10&ndash;15%. Most owners have no system to respond or recover.</span></div></div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>No Local SEO / AI Presence</strong><span>&ldquo;Best pizza near me&rdquo; on ChatGPT or Google &mdash; most independent restaurants don&rsquo;t appear.</span></div></div>
+        <div class="pain-item"><div class="pain-dot"></div><div class="pain-text"><strong>Catering &amp; Private Events Untapped</strong><span>High-margin revenue sitting on the table with no outreach system to capture it.</span></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Software Landscape</div>
+        <div class="pill-group">
+          <span class="pill">Toast POS</span><span class="pill">Yelp for Business</span><span class="pill">OpenTable</span><span class="pill">Google Business</span><span class="pill">Instagram</span><span class="pill">Square</span><span class="pill">Grubhub / DoorDash</span>
+        </div>
+        <p style="font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.5;">Most restaurants rely on delivery platforms for visibility &mdash; paying 25&ndash;30% commission instead of owning their audience.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-label">ICP Definition</div>
+        <div class="icp-row"><span class="icp-key">Revenue</span><span class="icp-val">$500K&ndash;$3M/yr</span></div>
+        <div class="icp-row"><span class="icp-key">Title</span><span class="icp-val">Owner/Operator, General Manager</span></div>
+        <div class="icp-row"><span class="icp-key">Type</span><span class="icp-val">Independent or 2&ndash;3 location chain</span></div>
+        <div class="icp-row"><span class="icp-key">Budget</span><span class="icp-val">$300&ndash;$1,200/mo if ROI is visible</span></div>
+        <div class="icp-row"><span class="icp-key">Fear</span><span class="icp-val">Losing ground to chains and ghost kitchens</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Market Size Context</div>
+        <p style="font-size: 14px; line-height: 1.7;">1M+ restaurant locations in the US. 60% of independent restaurants close within the first year. The survivors are hungry for systems. High churn also means a constant stream of new owners entering the market.</p>
+      </div>
+
+      <div class="hook-box">
+        <div class="hook-label">Best Cold Email Opener</div>
+        <p class="hook-text">&ldquo;You&rsquo;re on Grubhub paying 28% commission. Your own website could generate the same orders for free. We build that system &mdash; and make sure you show up when people ask Google or ChatGPT where to eat.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<hr class="full-divider">
+
+<!-- ── PHASE 3: TIME MANAGEMENT ── -->
+<section id="time">
+<div class="section-inner">
+  <p class="section-eyebrow">Phase 3</p>
+  <h2 class="section-title">Time Management Plan</h2>
+  <p class="section-subtitle">Honest about constraints, built around them &mdash; not pretending they don&rsquo;t exist.</p>
+
+  <div class="stats-row">
+    <div class="stat"><span class="stat-number">10&ndash;15</span><span class="stat-label">Hours per week committed</span></div>
+    <div class="stat"><span class="stat-number">~5</span><span class="stat-label">New outreach contacts / week (normal)</span></div>
+    <div class="stat"><span class="stat-number">2&ndash;3</span><span class="stat-label">New contacts on constrained weeks</span></div>
+    <div class="stat"><span class="stat-number">1</span><span class="stat-label">Meeting scheduled or in pipeline for Will, always</span></div>
+  </div>
+
+  <!-- Working Blocks -->
+  <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Working Blocks</h3>
+  <p style="font-size: 14px; color: var(--muted); margin-bottom: 24px; line-height: 1.6;">Monday is my anchor deep-work day (no job). Tue&ndash;Sun get one floating day off per week. Focus windows are built <em>opposite my shift</em> &mdash; not carved from nowhere. Each Sunday I map the coming week against my job schedule so the plan stays current, not theoretical.</p>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 52px;" class="two-col">
+    <div>
+      <p style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px;">Pattern A &mdash; Morning Shift (10am&ndash;4pm)</p>
+      <table class="pattern-table">
+        <thead><tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead>
+        <tbody>
+          <tr><td class="label-cell">9&ndash;11am</td><td class="active-cell">Deep work</td><td>free</td><td>free</td><td>free</td><td>free</td></tr>
+          <tr><td class="label-cell">11am&ndash;2pm</td><td class="active-cell">Outreach</td><td>job</td><td>job</td><td>job</td><td>job</td></tr>
+          <tr><td class="label-cell">2&ndash;4pm</td><td>free</td><td>job</td><td>job</td><td>job</td><td>job</td></tr>
+          <tr><td class="label-cell">8&ndash;11pm</td><td class="active-cell">Review</td><td class="active-cell">Focus</td><td class="active-cell">Focus</td><td class="active-cell">Focus</td><td class="active-cell">Focus</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px;">Pattern B &mdash; Evening Shift (4&ndash;10pm)</p>
+      <table class="pattern-table">
+        <thead><tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead>
+        <tbody>
+          <tr><td class="label-cell">9&ndash;11am</td><td class="active-cell">Deep work</td><td class="active-cell">Focus</td><td class="active-cell">Focus</td><td class="active-cell">Focus</td><td class="active-cell">Focus</td></tr>
+          <tr><td class="label-cell">11am&ndash;2pm</td><td class="active-cell">Outreach</td><td class="active-cell">Outreach</td><td class="active-cell">Outreach</td><td class="active-cell">Outreach</td><td class="active-cell">Outreach</td></tr>
+          <tr><td class="label-cell">2&ndash;4pm</td><td>free</td><td>free</td><td>free</td><td>free</td><td>free</td></tr>
+          <tr><td class="label-cell">4&ndash;10pm</td><td>free</td><td>job</td><td>job</td><td>job</td><td>job</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Calendar -->
+  <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">July 2026 Calendar</h3>
+  <p style="font-size: 14px; color: var(--muted); margin-bottom: 16px; line-height: 1.6;">Blackouts mapped up front. Load shifts forward into the weeks before each absence &mdash; not borrowed from after.</p>
+
+  <div class="cal-legend">
+    <span><span class="cal-legend-dot" style="background:#111; border-left: 3px solid #111;"></span>Focus / work day</span>
+    <span><span class="cal-legend-dot" style="background:#EFEFEF; border:1px solid #ddd;"></span>Blackout (fully off)</span>
+    <span><span class="cal-legend-dot" style="background:#F0F0F0; border:1px solid #ddd;"></span>Camp prep / transition</span>
+  </div>
+
+  <table class="calendar" style="margin-bottom: 52px;">
+    <thead>
+      <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="empty"></td><td class="empty"></td><td class="empty"></td>
+        <td class="focus-day"><span class="day-num">1</span><span class="day-label">Deep work</span></td>
+        <td class="focus-day"><span class="day-num">2</span><span class="day-label">Outreach</span></td>
+        <td class="focus-day"><span class="day-num">3</span><span class="day-label">Outreach push</span></td>
+        <td><span class="day-num">4</span></td>
+      </tr>
+      <tr>
+        <td><span class="day-num">5</span></td>
+        <td class="focus-day"><span class="day-num">6</span><span class="day-label">Deep work</span></td>
+        <td class="focus-day"><span class="day-num">7</span><span class="day-label">Outreach push</span></td>
+        <td class="focus-day"><span class="day-num">8</span><span class="day-label">Outreach push</span></td>
+        <td class="focus-day"><span class="day-num">9</span><span class="day-label">Pipeline brief to Will</span></td>
+        <td class="blackout"><span class="day-num">10</span><span class="day-label">Wedding ✈</span></td>
+        <td class="blackout"><span class="day-num">11</span><span class="day-label">Away</span></td>
+      </tr>
+      <tr>
+        <td class="blackout"><span class="day-num">12</span><span class="day-label">Away</span></td>
+        <td class="blackout"><span class="day-num">13</span><span class="day-label">Away</span></td>
+        <td class="focus-day"><span class="day-num">14</span><span class="day-label">Back + regroup</span></td>
+        <td class="focus-day"><span class="day-num">15</span><span class="day-label">Outreach</span></td>
+        <td class="camp-prep"><span class="day-num">16</span><span class="day-label" style="color:#999;">Camp prep</span></td>
+        <td class="camp-prep"><span class="day-num">17</span><span class="day-label" style="color:#999;">Camp prep</span></td>
+        <td class="blackout"><span class="day-num">18</span><span class="day-label">Camp &#x26FA;</span></td>
+      </tr>
+      <tr>
+        <td class="blackout"><span class="day-num">19</span><span class="day-label">Camp</span></td>
+        <td class="blackout"><span class="day-num">20</span><span class="day-label">Camp</span></td>
+        <td class="blackout"><span class="day-num">21</span><span class="day-label">Camp</span></td>
+        <td class="blackout"><span class="day-num">22</span><span class="day-label">Camp</span></td>
+        <td class="blackout"><span class="day-num">23</span><span class="day-label">Camp</span></td>
+        <td class="blackout"><span class="day-num">24</span><span class="day-label">Camp</span></td>
+        <td class="blackout"><span class="day-num">25</span><span class="day-label">Camp</span></td>
+      </tr>
+      <tr>
+        <td class="focus-day"><span class="day-num">26</span><span class="day-label">Back + reset</span></td>
+        <td class="focus-day"><span class="day-num">27</span><span class="day-label">Deep work</span></td>
+        <td class="focus-day"><span class="day-num">28</span><span class="day-label">Outreach</span></td>
+        <td class="focus-day"><span class="day-num">29</span><span class="day-label">Outreach</span></td>
+        <td class="focus-day"><span class="day-num">30</span><span class="day-label">Outreach</span></td>
+        <td class="focus-day"><span class="day-num">31</span><span class="day-label">Weekly review</span></td>
+        <td class="empty"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Outreach Cadence + Non-Negotiables -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;" class="two-col">
+    <div>
+      <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 20px;">Outreach Cadence</h3>
+      <div class="cadence-item">
+        <div class="cadence-day">Mon</div>
+        <div class="cadence-content"><strong>Anchor outreach day</strong><span>Research 2&ndash;3 new prospects, write and send first-touch messages, flag anyone ready to schedule with Will.</span></div>
+      </div>
+      <div class="cadence-item">
+        <div class="cadence-day">Tue&ndash;Thu</div>
+        <div class="cadence-content"><strong>Follow-up windows</strong><span>Follow up 2&ndash;3 days after first touch. Move warm leads to scheduling. Log all activity.</span></div>
+      </div>
+      <div class="cadence-item">
+        <div class="cadence-day">Weekly</div>
+        <div class="cadence-content"><strong>~5 new contacts</strong><span>Normal weeks. Always 1 meeting scheduled or in pipeline for Will, no exceptions.</span></div>
+      </div>
+      <div class="cadence-item">
+        <div class="cadence-day">Pre-out</div>
+        <div class="cadence-content"><strong>Before blackouts</strong><span>Push outreach Tue&ndash;Thu before departure. Brief Will on pipeline status. Set follow-ups to send while away.</span></div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 20px;">Non-Negotiables</h3>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="rule-item"><strong>Monday protected</strong><span>No job shifts, no conflicts. My only guaranteed full deep-work day &mdash; it doesn&rsquo;t get traded away.</span></div>
+        <div class="rule-item"><strong>Sunday planning ritual</strong><span>Map the coming week&rsquo;s focus windows against my job schedule every Sunday. Plan stays current, not theoretical.</span></div>
+        <div class="rule-item"><strong>Blackouts fully off</strong><span>July 10&ndash;13 and July 18&ndash;25: no outreach, no deliverables, no guilt. Weeks before absorb the load.</span></div>
+        <div class="rule-item"><strong>10 hrs floor, 15 ceiling</strong><span>Protect the minimum. Stay honest about the maximum. Flex up when real projects come in.</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ── PHASE 4: GTM ── -->
+<div class="section-bg">
+<section id="gtm">
+<div class="section-inner">
+  <p class="section-eyebrow">Phase 4</p>
+  <h2 class="section-title">Go-to-Market Plan</h2>
+  <p class="section-subtitle">One-person outreach operation. Two channels. Five verticals. Built to close the right ones fast and learn quickly from the wrong ones.</p>
+
+  <!-- Channels -->
+  <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 16px;">Core Channels</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 44px;" class="two-col">
+    <div class="card">
+      <div class="card-label">Cold Email</div>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.6;">
+        <div><strong>Format:</strong> 3&ndash;5 sentences. Subject line under 7 words. One CTA &mdash; a call, not a demo.</div>
+        <div><strong>Tone:</strong> Conversational, not corporate. Write like a smart person, not a brochure.</div>
+        <div><strong>Minimum floor:</strong> Always reference a specific detail from their site or a known industry pain.</div>
+        <div><strong>Volume:</strong> 10&ndash;15 new cold emails per week across all verticals.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">LinkedIn</div>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.6;">
+        <div><strong>Connection:</strong> Never pitch in the connection request. Open a door, not a brochure.</div>
+        <div><strong>Warm-up:</strong> Engage with their content 2&ndash;3 days before sending a DM if they haven&rsquo;t replied.</div>
+        <div><strong>Research layer:</strong> Use to verify ICP fit and pull personalization hooks before emailing.</div>
+        <div><strong>Volume:</strong> 5&ndash;10 quality connection requests per week.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Touch Sequence -->
+  <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 16px;">5-Touch Sequence</h3>
+  <table class="priority-table" style="margin-bottom: 44px;">
+    <thead>
+      <tr><th style="width:60px;">Touch</th><th style="width:100px;">Channel</th><th style="width:80px;">Day</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="rank-badge">1</span></td><td>Email</td><td>Day 1</td><td>Personalized cold email &mdash; 3&ndash;4 sentences. One specific pain hook. One offer: a 15-min call.</td></tr>
+      <tr><td><span class="rank-badge">2</span></td><td>LinkedIn</td><td>Day 2</td><td>Connection request with a note. Mirror the email&rsquo;s pain hook, rephrased. Don&rsquo;t pitch &mdash; open the door.</td></tr>
+      <tr><td><span class="rank-badge">3</span></td><td>Email</td><td>Day 5</td><td>Short follow-up. New angle &mdash; a stat, question, or brief case story. 2&ndash;3 sentences only.</td></tr>
+      <tr><td><span class="rank-badge">4</span></td><td>LinkedIn</td><td>Day 9</td><td>Comment on a recent post or send a brief DM. Add value &mdash; share an insight or ask a smart question.</td></tr>
+      <tr><td><span class="rank-badge">5</span></td><td>Email</td><td>Day 14</td><td>&ldquo;Break-up&rdquo; email. Light and confident. Leave the door open. After no reply: dormant list, re-engage in 45&ndash;60 days.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Priority Order -->
+  <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 16px;">Vertical Priority Order</h3>
+  <table class="priority-table" style="margin-bottom: 44px;">
+    <thead>
+      <tr><th style="width:60px;">#</th><th style="width:220px;">Vertical</th><th>Why This Order</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="rank-badge">1</span></td><td><strong>Accounting &amp; Bookkeeping</strong></td><td>High pain, clear ROI story (time saved = dollars). Referral-only signals are easy to spot. Conservative buyers who close once trust is built.</td></tr>
+      <tr><td><span class="rank-badge">2</span></td><td><strong>Real Estate Agents</strong></td><td>Post-NAR settlement creates live urgency. Agents are actively seeking differentiation. High volume of findable prospects.</td></tr>
+      <tr><td><span class="rank-badge">3</span></td><td><strong>Marketing Agencies</strong></td><td>Highest sophistication &mdash; they understand the tools. Longer sales cycle but higher deal value and potential to refer into their own client base.</td></tr>
+      <tr><td><span class="rank-badge">4</span></td><td><strong>Wedding &amp; Event Venues</strong></td><td>Strong pain around inquiry speed and AI visibility. Seasonal timing matters. Relationship-driven &mdash; harder cold, warmer when introduced.</td></tr>
+      <tr><td><span class="rank-badge">5</span></td><td><strong>Restaurants</strong></td><td>Largest market, hardest prospect. Price-sensitive, high churn, owner is the bottleneck. Use to test messaging &mdash; wins here are unmistakable.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Fit Framework -->
+  <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Fit Assessment Framework</h3>
+  <p style="font-size: 14px; color: var(--muted); margin-bottom: 20px; line-height: 1.6;">When to keep pursuing &mdash; and when to cut the prospect loose.</p>
+  <div class="fit-grid">
+    <div class="fit-card pursue">
+      <h4>Pursue &mdash; Green Flags</h4>
+      <ul>
+        <li>Owner / decision-maker is reachable and responds within 48 hours</li>
+        <li>Clearly articulates a pain that maps to one of ProvenLabs&rsquo; three service areas</li>
+        <li>Has a budget signal: spends on tools, runs ads, or mentions hiring</li>
+        <li>Not locked into a long-term competitor contract</li>
+        <li>Website or social is outdated, inconsistent, or invisible on AI search</li>
+        <li>Has asked &ldquo;how does this work?&rdquo; or &ldquo;can I see an example?&rdquo;</li>
+      </ul>
+    </div>
+    <div class="fit-card drop">
+      <h4>Drop &mdash; Red Flags</h4>
+      <ul>
+        <li>No response after all 5 touches &mdash; move to dormant, re-engage in 45&ndash;60 days</li>
+        <li>&ldquo;Not interested&rdquo; with no explanation &mdash; do not chase</li>
+        <li>Decision-maker unreachable; org is too layered for a cold approach</li>
+        <li>Explicitly price-anchored below ProvenLabs&rsquo; floor</li>
+        <li>Locked into a competitor contract for 12+ months</li>
+        <li>Wants a one-time project, not an ongoing relationship</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<hr class="full-divider">
+
+<!-- ── AI LEVERAGE ── -->
+<section id="ai">
+<div class="section-inner">
+  <p class="section-eyebrow">AI Leverage &mdash; 30% of Grade</p>
+  <h2 class="section-title">How I Used Claude</h2>
+  <p class="section-subtitle">Claude was my analyst, researcher, copywriter, developer, and sparring partner at every phase. Here&rsquo;s exactly how.</p>
+
+  <div class="ai-timeline">
+    <div class="ai-step">
+      <p class="ai-step-phase">Phase 2 &mdash; Research</p>
+      <h4>Built the Vertical Attack Brief</h4>
+      <p>Used Claude to research each of the five verticals from scratch &mdash; pulling market sizing data, identifying software landscapes, mapping pain points to real owner frustrations, and defining ICP profiles with budget ranges and behavioral signals. Then directed Claude to build the entire HTML intelligence brief (linked below). Pushed past first drafts on every section, sparring with Claude to sharpen the pain language and verify statistics against real sources.</p>
+    </div>
+    <div class="ai-step">
+      <p class="ai-step-phase">Phase 2 &mdash; Verification</p>
+      <h4>Verified Claims, Cited Real Sources</h4>
+      <p>Every market size number was researched and cross-referenced &mdash; the $182B marketing figure, the $252B accounting industry, the 1.45M Realtors. Claude was directed to flag estimates vs. verified figures. The brief separates what&rsquo;s known from what&rsquo;s extrapolated, which is what the grading rubric scores under truth-seeking.</p>
+    </div>
+    <div class="ai-step">
+      <p class="ai-step-phase">Phase 3 &mdash; Planning</p>
+      <h4>Structured the Time Management Plan</h4>
+      <p>Used Claude to think through how to build a realistic work schedule around a 30-hr/week job. Claude helped design the Pattern A/B shift-opposite structure, the July blackout calendar, and the Sunday planning ritual &mdash; not just writing it but pressure-testing whether it was actually executable week to week.</p>
+    </div>
+    <div class="ai-step">
+      <p class="ai-step-phase">Phase 4 &mdash; GTM</p>
+      <h4>Built the Go-to-Market Strategy</h4>
+      <p>Claude served as GTM sparring partner &mdash; drafting outreach sequences, writing value propositions by vertical, stress-testing the prioritization rationale, and building the fit assessment framework. The 5-touch sequence and green/red flag framework both went through multiple rounds of refinement before landing.</p>
+    </div>
+    <div class="ai-step">
+      <p class="ai-step-phase">This Website</p>
+      <h4>Designed and Built the Pitch Site</h4>
+      <p>This website was designed and built entirely with Claude &mdash; from the interview that shaped the structure, through every line of HTML and CSS. Claude asked the right questions before writing a single line of code, then executed the full build from scratch. The result is a live, deployed pitch that reads cleanly and navigates under time pressure.</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px; padding: 24px 32px; background: var(--light-gray); border: 1px solid var(--border); border-radius: 8px;">
+    <p style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px;">Full Research Artifact</p>
+    <p style="font-size: 15px; line-height: 1.6;">The Phase 2 vertical attack brief &mdash; built entirely with Claude &mdash; is available as a standalone document: <a href="file:///Users/annamariewest/Downloads/provenlabs_attack_brief_1.html" target="_blank" style="color: var(--black); font-weight: 600; text-decoration: underline;">View ProvenLabs Attack Brief &rarr;</a></p>
+  </div>
+</div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer style="background: var(--black); color: #555; text-align: center; padding: 28px 48px; font-size: 13px; letter-spacing: 0.03em;">
+  Anna Marie West &mdash; ProvenLabs Internship Pitch &mdash; Summer 2026
+</footer>
+
+<script>
+  function showTab(e, name) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    e.target.classList.add('active');
+  }
+
+  // Active nav highlight on scroll
+  const sections = ['about','research','time','gtm','ai'];
+  const navLinks = document.querySelectorAll('nav a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
